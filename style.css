@@ -1,0 +1,84 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #d599d3;
+}
+
+.wrapper {
+    position: relative;
+    width: 400px;
+    height: 200px;
+    perspective: 800px;
+    border: 1px solid transparent; 
+}
+
+.block-right,.block-left {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: rgb(129, 34, 95);
+    border: 5px solid rgb(89, 23, 180);
+    opacity: 1;
+    z-index: 10;
+    transform: rotateY(0deg);
+    transform-style: preserve-3d;
+}
+
+.block-left {
+    left: 0;
+    transform-origin: left center;
+}
+
+.block-right {
+    right: 0;
+    transform-origin: right center;
+}
+
+.text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 36px;
+    font-weight: bold;
+    z-index: 1;
+}
+
+.wrapper:hover .block-left {
+    animation: leftOpen 2s forwards;
+}
+
+.wrapper:hover .block-right {
+    animation: rightOpen 2s forwards;
+}
+
+.wrapper:not(:hover) .block-left {
+    animation: leftClose 1s forwards;
+}
+
+.wrapper:not(:hover) .block-right {
+    animation: rightClose 1s forwards;
+}
+
+@keyframes leftOpen {
+    from { transform: rotateY(0deg); }
+    to   { transform: rotateY(-70deg); }
+}
+
+@keyframes rightOpen {
+    from { transform: rotateY(0deg); }
+    to   { transform: rotateY(70deg); }
+}
+
+@keyframes leftClose {
+    from { transform: rotateY(-70deg); }
+    to   { transform: rotateY(0deg); }
+}
+
+@keyframes rightClose {
+    from { transform: rotateY(70deg); }
+    to   { transform: rotateY(0deg); }
+}
